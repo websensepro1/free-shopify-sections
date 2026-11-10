@@ -1,0 +1,706 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --bg-color: {{ section.settings.bg_color }};
+    --kicker-color: {{ section.settings.kicker_color }};
+    --heading-color: {{ section.settings.heading_color }};
+    --highlight-color: {{ section.settings.highlight_word_color }};
+    --avatar-bg: {{ section.settings.avatar_bg_color }};
+    --avatar-border: {{ section.settings.avatar_border_color }};
+    --pill-bg: {{ section.settings.pill_bg_color }};
+    --pill-text: {{ section.settings.pill_text_color }};
+    --desc-color: {{ section.settings.desc_text_color }};
+    --connector-color: {{ section.settings.connector_color }};
+    --center-box-bg: {{ section.settings.center_box_bg }};
+    --btn-bg: {{ section.settings.btn_bg_color }};
+    --btn-text: {{ section.settings.btn_text_color }};
+    --btn-border: {{ section.settings.btn_border_color }};
+    --btn-hover-bg: {{ section.settings.btn_hover_bg_color }};
+    --btn-hover-text: {{ section.settings.btn_hover_text_color }};
+    --star-color: {{ section.settings.star_color }};
+    --heading-size: {{ section.settings.heading_font_size }}px;
+    --desc-size: {{ section.settings.desc_font_size }}px;
+    --pt: {{ section.settings.padding_top }}px;
+    --pb: {{ section.settings.padding_bottom }}px;
+  }
+
+  .pfs-section-{{ section.id }} {
+    background-color: var(--bg-color) !important;
+    padding-top: var(--pt);
+    padding-bottom: var(--pb);
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .pfs-container-{{ section.id }} {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  /* Header */
+  .pfs-kicker-{{ section.id }} {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--kicker-color);
+    margin-bottom: 10px;
+  }
+
+  .pfs-heading-{{ section.id }} {
+    font-size: clamp(24px, 4vw, var(--heading-size));
+    font-weight: 800;
+    color: var(--heading-color);
+    margin: 0 0 48px 0;
+    line-height: 1.2;
+  }
+
+  .pfs-heading-{{ section.id }} em,
+  .pfs-heading-{{ section.id }} span.highlight {
+    font-style: normal;
+    color: var(--highlight-color);
+  }
+
+  /* Grid Layout */
+  .pfs-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+  }
+
+  @media screen and (min-width: 992px) {
+    .pfs-grid-{{ section.id }} {
+      grid-template-columns: 1fr 340px 1fr;
+      gap: 30px;
+    }
+  }
+
+  /* Columns */
+  .pfs-col-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    align-items: center;
+  }
+
+  /* Feature Item Card */
+  .pfs-feature-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 290px;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .pfs-avatar-wrapper {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    padding: 3px;
+    border: 3px solid var(--avatar-border);
+    box-sizing: border-box;
+    background-color: var(--avatar-bg);
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+
+  .pfs-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .pfs-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #e2e2e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pfs-pill-badge {
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 24px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .pfs-feature-desc {
+    font-size: var(--desc-size);
+    color: var(--desc-color);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* SVG Dashed Connectors (Desktop Only) */
+  .pfs-connector-svg {
+    display: none;
+  }
+
+  @media screen and (min-width: 992px) {
+    .pfs-connector-svg {
+      display: block;
+      position: absolute;
+      width: 100px;
+      height: 50px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Left Top */
+    .pfs-col-left .pfs-feature-item:nth-child(1) .pfs-connector-svg {
+      right: -85px;
+      top: 35px;
+    }
+
+    /* Left Bottom */
+    .pfs-col-left .pfs-feature-item:nth-child(2) .pfs-connector-svg {
+      right: -85px;
+      bottom: 35px;
+    }
+
+    /* Right Top */
+    .pfs-col-right .pfs-feature-item:nth-child(1) .pfs-connector-svg {
+      left: -85px;
+      top: 35px;
+    }
+
+    /* Right Bottom */
+    .pfs-col-right .pfs-feature-item:nth-child(2) .pfs-connector-svg {
+      left: -85px;
+      bottom: 35px;
+    }
+  }
+
+  /* Center Product Column */
+  .pfs-col-center-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pfs-main-image-box {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+    margin-bottom: 28px;
+    aspect-ratio: 4 / 5;
+    background-color: var(--center-box-bg);
+  }
+
+  .pfs-main-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* CTA Button & Rating */
+  .pfs-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    border: 1.5px solid var(--btn-border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  .pfs-cta-btn:hover {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .pfs-trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--desc-color);
+    font-weight: 600;
+  }
+
+  .pfs-stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .pfs-star {
+    background-color: var(--star-color);
+    color: #ffffff;
+    font-size: 10px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+  }
+{%- endstyle -%}
+
+<div class="pfs-section-{{ section.id }}">
+  <div class="pfs-container-{{ section.id }}">
+
+    {%- if section.settings.kicker_text != blank -%}
+      <div class="pfs-kicker-{{ section.id }}">{{ section.settings.kicker_text }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pfs-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="pfs-grid-{{ section.id }}">
+
+      <!-- Left Column (First 2 Feature Blocks) -->
+      <div class="pfs-col-{{ section.id }} pfs-col-left">
+        {%- for block in section.blocks limit: 2 -%}
+          <div class="pfs-feature-item" {{ block.shopify_attributes }}>
+            <div class="pfs-avatar-wrapper">
+              {%- if block.settings.avatar_image != blank -%}
+                <img
+                  src="{{ block.settings.avatar_image | image_url: width: 200 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                  width="100"
+                  height="100"
+                >
+              {%- else -%}
+                <div class="pfs-avatar-placeholder">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.title != blank -%}
+              <div class="pfs-pill-badge">{{ block.settings.title }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.description != blank -%}
+              <p class="pfs-feature-desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+
+            <!-- Connector Line -->
+            {%- if forloop.first -%}
+              <svg class="pfs-connector-svg" viewBox="0 0 100 50">
+                <line x1="0" y1="0" x2="100" y2="50" stroke="var(--connector-color)" stroke-width="2" stroke-dasharray="5 5"/>
+              </svg>
+            {%- else -%}
+              <svg class="pfs-connector-svg" viewBox="0 0 100 50">
+                <line x1="0" y1="50" x2="100" y2="0" stroke="var(--connector-color)" stroke-width="2" stroke-dasharray="5 5"/>
+              </svg>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Center Column (Main Product Media & CTA) -->
+      <div class="pfs-col-center-{{ section.id }}">
+        <div class="pfs-main-image-box">
+          {%- if section.settings.center_image != blank -%}
+            <img
+              src="{{ section.settings.center_image | image_url: width: 800 }}"
+              alt="Main Product Showcase"
+              loading="lazy"
+              width="{{ section.settings.center_image.width }}"
+              height="{{ section.settings.center_image.height }}"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="pfs-cta-btn">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.show_rating -%}
+          <div class="pfs-trust-badge">
+            <div class="pfs-stars">
+              {%- for i in (1..section.settings.rating_stars_count) -%}
+                <span class="pfs-star">★</span>
+              {%- endfor -%}
+            </div>
+            {%- if section.settings.rating_text != blank -%}
+              <span>{{ section.settings.rating_text }}</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Right Column (Remaining 2 Feature Blocks) -->
+      <div class="pfs-col-{{ section.id }} pfs-col-right">
+        {%- for block in section.blocks offset: 2 limit: 2 -%}
+          <div class="pfs-feature-item" {{ block.shopify_attributes }}>
+            <div class="pfs-avatar-wrapper">
+              {%- if block.settings.avatar_image != blank -%}
+                <img
+                  src="{{ block.settings.avatar_image | image_url: width: 200 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                  width="100"
+                  height="100"
+                >
+              {%- else -%}
+                <div class="pfs-avatar-placeholder">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.title != blank -%}
+              <div class="pfs-pill-badge">{{ block.settings.title }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.description != blank -%}
+              <p class="pfs-feature-desc">{{ block.settings.description }}</p>
+            {%- endif -%}
+
+            <!-- Connector Line -->
+            {%- if forloop.first -%}
+              <svg class="pfs-connector-svg" viewBox="0 0 100 50">
+                <line x1="100" y1="0" x2="0" y2="50" stroke="var(--connector-color)" stroke-width="2" stroke-dasharray="5 5"/>
+              </svg>
+            {%- else -%}
+              <svg class="pfs-connector-svg" viewBox="0 0 100 50">
+                <line x1="100" y1="50" x2="0" y2="0" stroke="var(--connector-color)" stroke-width="2" stroke-dasharray="5 5"/>
+              </svg>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Features Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "kicker_text",
+      "label": "Small Subheading / Kicker",
+      "default": "DISCOVER ANOTHER INNOVATION FROM US"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Main Section Heading",
+      "default": "Recharge Your <em>Body</em> With Every Sip"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Main Product Image"
+    },
+    {
+      "type": "header",
+      "content": "Background & Container Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "avatar_bg_color",
+      "label": "Circle Avatar Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg_color",
+      "label": "Pill Badge Background Color",
+      "default": "#f4fce8"
+    },
+    {
+      "type": "color",
+      "id": "center_box_bg",
+      "label": "Center Product Box Background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Font Colors"
+    },
+    {
+      "type": "color",
+      "id": "kicker_color",
+      "label": "Kicker Subheading Font Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Main Heading Font Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "highlight_word_color",
+      "label": "Highlighted Word Font Color",
+      "default": "#8bf500"
+    },
+    {
+      "type": "color",
+      "id": "pill_text_color",
+      "label": "Pill Badge Font Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "desc_text_color",
+      "label": "Feature Description Font Color",
+      "default": "#555555"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Main Heading Font Size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "desc_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Element & Border Colors"
+    },
+    {
+      "type": "color",
+      "id": "avatar_border_color",
+      "label": "Circle Avatar Border Ring Color",
+      "default": "#8bf500"
+    },
+    {
+      "type": "color",
+      "id": "connector_color",
+      "label": "Dashed Connector Line Color",
+      "default": "#222222"
+    },
+    {
+      "type": "header",
+      "content": "Call To Action & Rating"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Try Now (Save 30%)"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Font Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Button Hover Background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Button Hover Font Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating Stars & Badge",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "rating_stars_count",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Number of Rating Stars",
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Text Subtitle",
+      "default": "(4000+ happy customers)"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Rating Stars Background Color",
+      "default": "#00b67a"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "label": "Maximum Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar_image",
+          "label": "Circle Avatar Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Pill Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature Description",
+          "default": "Write a short compelling description of this key product feature."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Features Showcase",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Anti-Aging",
+            "description": "Holds off cell oxidation, keeping that youthful energy flowing non-stop"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Clear Toxins",
+            "description": "Eliminate harmful free radicals. Supports a clean internal system."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Improve Sleep",
+            "description": "Boosts melatonin levels naturally. Improves relaxation for better sleep."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Skin Health",
+            "description": "Skin nourishing hydration. Addresses acne and dullness."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

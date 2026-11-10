@@ -6,6 +6,10 @@ A centered, infinite-loop testimonial carousel for Shopify with a rating badge, 
 
 The active review card sits in the center, enlarged and fully opaque, while the side cards are dimmed. Customers can use arrows, drag/swipe, click a card or let autoplay move through the reviews. A star-rating badge sits above the carousel, and an optional sticky video bubble in the corner expands on click.
 
+## Demo
+
+![Featured Testimonials demo](demo.gif)
+
 ## Features
 
 - Center-focused carousel with seamless infinite loop

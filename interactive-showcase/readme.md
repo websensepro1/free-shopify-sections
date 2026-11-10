@@ -6,6 +6,10 @@ An interactive tabbed showcase for your Shopify store: circular icon tabs with a
 
 Visitors click (or let autoplay cycle through) the circular tabs. Each tab switches the big image and the content panel together, while a progress ring around the active circle shows how long until the next tab. Ideal for product categories, self-care routines, feature highlights or service overviews.
 
+## Demo
+
+![Interactive Showcase demo](demo.gif)
+
 ## Features
 
 - Circular icon tabs inside a rounded pill bar

@@ -1,0 +1,1001 @@
+{% comment %}
+  theme-check-disable RemoteAsset
+  Custom Wavy Video Hero Section with Cursor-Following Surfboard Animation
+  Compatible with Shopify Dawn & all modern Liquid themes
+{% endcomment %}
+
+{%- style -%}
+  #WavyHero-{{ section.id }} {
+    --hero-height: {{ section.settings.hero_height }}px;
+
+    /* Font Families */
+    --heading-font-family: {{ section.settings.heading_font_family }};
+    --body-font-family: {{ section.settings.body_font_family }};
+
+    /* Font Sizes */
+    --heading-font-size: {{ section.settings.heading_font_size }}px;
+    --subheading-font-size: {{ section.settings.subheading_font_size }}px;
+    --badge-font-size: {{ section.settings.badge_font_size }}px;
+    --btn-font-size: {{ section.settings.btn_font_size }}px;
+
+    /* Text & Rating Colors */
+    --heading-color: {{ section.settings.heading_color }};
+    --subheading-color: {{ section.settings.subheading_color }};
+    --badge-color: {{ section.settings.badge_color }};
+    --credit-color: {{ section.settings.credit_color }};
+    --rating-color: {{ section.settings.rating_color }};
+
+    /* Star Custom Colors & Sizes */
+    --stars-color: {{ section.settings.stars_color }};
+    --empty-stars-color: {{ section.settings.empty_stars_color }};
+    --stars-size: {{ section.settings.stars_size }}px;
+
+    /* Button 1 Colors & Radius */
+    --btn-bg: {{ section.settings.btn_bg_color }};
+    --btn-text: {{ section.settings.btn_text_color }};
+    --btn-hover-bg: {{ section.settings.btn_hover_bg_color }};
+    --btn-hover-text: {{ section.settings.btn_hover_text_color }};
+
+    /* Button 2 Colors */
+    --btn2-bg: {{ section.settings.btn2_bg_color }};
+    --btn2-text: {{ section.settings.btn2_text_color }};
+    --btn2-border: {{ section.settings.btn2_border_color }};
+    --btn2-hover-bg: {{ section.settings.btn2_hover_bg_color }};
+    --btn2-hover-text: {{ section.settings.btn2_hover_text_color }};
+
+    --btn-radius: {{ section.settings.btn_border_radius }}px;
+  }
+
+  .wavy-hero-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+
+  .wavy-hero-container {
+    position: relative;
+    width: 100%;
+    min-height: var(--hero-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Shape Mask Options */
+  .wavy-hero-mask {
+    position: relative;
+    width: 100%;
+    min-height: var(--hero-height);
+    display: flex;
+    align-items: center;
+    background-color: #000000;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  {%- if section.settings.shape_style == 'blob' -%}
+    .wavy-hero-mask {
+      clip-path: url(#wavy-blob-clip-{{ section.id }});
+      -webkit-clip-path: url(#wavy-blob-clip-{{ section.id }});
+      justify-content: center;
+    }
+  {%- elsif section.settings.shape_style == 'top_bottom_wave' -%}
+    #WavyHero-{{ section.id }} {
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .wavy-hero-mask {
+      clip-path: url(#top-bottom-wave-clip-{{ section.id }});
+      -webkit-clip-path: url(#top-bottom-wave-clip-{{ section.id }});
+    }
+  {%- endif -%}
+
+  /* Background Video */
+  .wavy-hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Content Overlay */
+  .wavy-hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 60px 40px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: var(--body-font-family);
+    box-sizing: border-box;
+  }
+
+  /* Alignment Styles */
+  .align-center {
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .align-left {
+    text-align: left;
+    align-items: flex-start;
+    margin: 0 0 0 20px;
+    max-width: 700px;
+  }
+
+  .wavy-hero-heading {
+    font-family: var(--heading-font-family);
+    font-size: clamp(2rem, 4vw, var(--heading-font-size));
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--heading-color);
+    margin: 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .wavy-hero-subheading {
+    font-family: var(--body-font-family);
+    font-size: clamp(0.95rem, 1.8vw, var(--subheading-font-size));
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--subheading-color);
+    margin: 0 0 6px 0;
+    opacity: 0.95;
+    max-width: 680px;
+  }
+
+  /* Buttons Container */
+  .wavy-hero-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 6px 0 14px 0;
+  }
+
+  .align-center .wavy-hero-btn-group {
+    justify-content: center;
+  }
+
+  .align-left .wavy-hero-btn-group {
+    justify-content: flex-start;
+  }
+
+  /* Button 1 (Filled) */
+  .wavy-hero-btn {
+    display: inline-block;
+    padding: 14px 38px;
+    font-family: var(--body-font-family);
+    font-size: var(--btn-font-size);
+    font-weight: 600;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    border: 1.5px solid var(--btn-bg);
+    border-radius: var(--btn-radius);
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  }
+
+  .wavy-hero-btn:hover {
+    color: var(--btn-hover-text);
+    background-color: var(--btn-hover-bg);
+    border-color: var(--btn-hover-bg);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Button 2 (Secondary / Outline) */
+  .wavy-hero-btn-secondary {
+    display: inline-block;
+    padding: 14px 38px;
+    font-family: var(--body-font-family);
+    font-size: var(--btn-font-size);
+    font-weight: 600;
+    color: var(--btn2-text);
+    background-color: var(--btn2-bg);
+    border: 1.5px solid var(--btn2-border);
+    border-radius: var(--btn-radius);
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .wavy-hero-btn-secondary:hover {
+    color: var(--btn2-hover-text);
+    background-color: var(--btn2-hover-bg);
+    border-color: var(--btn2-hover-bg);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Rating & Custom Star Size & Unfilled Star Color */
+  .wavy-hero-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--rating-color);
+  }
+
+  .align-center .wavy-hero-rating {
+    justify-content: center;
+  }
+
+  .rating-stars-wrapper {
+    position: relative;
+    display: inline-block;
+    font-size: var(--stars-size);
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .stars-empty {
+    color: var(--empty-stars-color);
+    letter-spacing: 2px;
+  }
+
+  .stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--stars-color);
+    letter-spacing: 2px;
+  }
+
+  /* Testimonial Block (Avatar + Quote) */
+  .wavy-testimonial-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .align-center .wavy-testimonial-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .align-left .wavy-testimonial-block {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .testimonial-avatar-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .testimonial-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .wavy-hero-quote {
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 600;
+    color: var(--badge-color);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .wavy-hero-credit {
+    font-family: var(--body-font-family);
+    font-size: 0.9rem;
+    font-style: normal;
+    margin: 0;
+    opacity: 0.9;
+    color: var(--credit-color);
+  }
+
+  /* Cursor Follower Element */
+  .wavy-cursor-follower {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 75px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 0.3s ease, transform 0.12s ease-out;
+    will-change: transform;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,0.35));
+  }
+
+  .wavy-cursor-follower.is-active {
+    opacity: 1;
+  }
+
+  .surfboard-svg-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    #WavyHero-{{ section.id }} {
+      --hero-height: max(500px, {{ section.settings.hero_height | times: 0.85 }}px);
+    }
+    .wavy-hero-content {
+      padding: 40px 20px;
+      gap: 12px;
+    }
+    .align-left {
+      margin: 0;
+    }
+    .wavy-cursor-follower {
+      width: 55px;
+      height: 90px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="wavy-hero-wrapper section-{{ section.id }}-padding" id="WavyHero-{{ section.id }}">
+  <div class="wavy-hero-container">
+
+    <!-- Video Container with Mask -->
+    <div class="wavy-hero-mask">
+
+      <!-- Background Video -->
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, class: 'wavy-hero-video' }}
+      {%- elsif section.settings.video_url != blank -%}
+        <video class="wavy-hero-video" autoplay loop muted playsinline>
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+      {%- else -%}
+        <!-- Fallback Demo Video -->
+        <video class="wavy-hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80">
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-top-aerial-shot-of-seashore-waves-4217-large.mp4" type="video/mp4">
+        </video>
+      {%- endif -%}
+
+      <!-- Content Overlay -->
+      <div class="wavy-hero-content align-{{ section.settings.content_alignment }}">
+
+        {%- if section.settings.heading != blank -%}
+          <h1 class="wavy-hero-heading">{{ section.settings.heading | escape }}</h1>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="wavy-hero-subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+
+        <!-- Buttons Group (Button 1 & Button 2) -->
+        {%- if section.settings.button_label != blank or section.settings.button2_label != blank -%}
+          <div class="wavy-hero-btn-group">
+            {%- if section.settings.button_label != blank -%}
+              <a href="{{ section.settings.button_link | default: '#' }}" class="wavy-hero-btn">
+                {{ section.settings.button_label | escape }}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.button2_label != blank -%}
+              <a href="{{ section.settings.button2_link | default: '#' }}" class="wavy-hero-btn-secondary">
+                {{ section.settings.button2_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <!-- Rating Stars -->
+        {%- if section.settings.show_rating -%}
+          {% assign rating_val = section.settings.rating_score | default: '4.9' | plus: 0 %}
+          {% assign rating_pct = rating_val | times: 20 %}
+          <div class="wavy-hero-rating">
+            <span class="rating-text">{{ section.settings.rating_text | escape }}</span>
+            <div class="rating-stars-wrapper" title="{{ rating_val }} out of 5">
+              <div class="stars-empty">★★★★★</div>
+              <div class="stars-filled" style="width: {{ rating_pct }}%;">
+                ★★★★★
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Testimonial Block (Avatar + Quote + Credit) -->
+        {%- if section.settings.testimonial_quote != blank or section.settings.testimonial_avatar != blank -%}
+          <div class="wavy-testimonial-block">
+            {%- if section.settings.testimonial_avatar != blank -%}
+              <img class="testimonial-avatar-img" src="{{ section.settings.testimonial_avatar | image_url: width: 120 }}" alt="Avatar" loading="lazy" width="52" height="52">
+            {%- endif -%}
+
+            <div class="testimonial-text-wrap">
+              {%- if section.settings.testimonial_quote != blank -%}
+                <p class="wavy-hero-quote">{{ section.settings.testimonial_quote | escape }}</p>
+              {%- endif -%}
+
+              {%- if section.settings.quote_credit != blank -%}
+                <p class="wavy-hero-credit">— {{ section.settings.quote_credit | escape }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+      </div>
+
+      <!-- Cursor Follower Surfboard Icon -->
+      <div class="wavy-cursor-follower" id="CursorFollower-{{ section.id }}">
+        {%- if section.settings.custom_cursor_image != blank -%}
+          <img src="{{ section.settings.custom_cursor_image | image_url: width: 120 }}" alt="Surfboard Icon" loading="lazy" width="80" height="120">
+        {%- else -%}
+          <!-- White Line-Art Surfboard SVG -->
+          <svg class="surfboard-svg-icon" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5C25 45 10 100 15 175C20 190 35 195 50 195C65 195 80 190 85 175C90 100 75 45 50 5Z" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 15V185" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 4"/>
+            <path d="M25 80C35 85 65 85 75 80" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 120C35 125 65 125 78 120" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Dynamic Motion Lines around board -->
+            <path d="M8 65C3 60 2 50 8 45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M92 65C97 60 98 50 92 45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M5 135C0 130 0 120 5 115" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SVG Clip Path Definitions -->
+<svg class="wavy-hero-svg-defs" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+  <defs>
+    <!-- Organic Blob Shape (Image 1 Style) -->
+    <clipPath id="wavy-blob-clip-{{ section.id }}" clipPathUnits="objectBoundingBox">
+      <path d="M 0.04,0.18
+               C 0.20,0.01 0.42,0.11 0.62,0.03
+               C 0.82,-0.04 0.94,0.08 0.98,0.25
+               C 1.02,0.45 0.94,0.65 0.97,0.82
+               C 0.99,0.95 0.85,0.99 0.70,0.96
+               C 0.50,0.92 0.30,1.00 0.12,0.96
+               C -0.02,0.92 -0.01,0.72 0.02,0.52
+               C 0.04,0.35 -0.05,0.28 0.04,0.18 Z" />
+    </clipPath>
+
+    <!-- Top & Bottom Wave Pattern (Image 2 Style) -->
+    <clipPath id="top-bottom-wave-clip-{{ section.id }}" clipPathUnits="objectBoundingBox">
+      <path d="M 0,0.06
+               C 0.05,0 0.10,0.10 0.15,0.05
+               C 0.20,0 0.25,0.10 0.30,0.05
+               C 0.35,0 0.40,0.10 0.45,0.05
+               C 0.50,0 0.55,0.10 0.60,0.05
+               C 0.65,0 0.70,0.10 0.75,0.05
+               C 0.80,0 0.85,0.10 0.90,0.05
+               C 0.95,0 1.00,0.10 1.00,0.05
+               L 1,0.95
+               C 0.95,1.00 0.90,0.90 0.85,0.95
+               C 0.80,1.00 0.75,0.90 0.70,0.95
+               C 0.65,1.00 0.60,0.90 0.55,0.95
+               C 0.50,1.00 0.45,0.90 0.40,0.95
+               C 0.35,1.00 0.30,0.90 0.25,0.95
+               C 0.20,1.00 0.15,0.90 0.10,0.95
+               C 0.05,1.00 0,0.90 0,0.95 Z" />
+    </clipPath>
+  </defs>
+</svg>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const heroMask = document.querySelector('#WavyHero-{{ section.id }} .wavy-hero-mask');
+    const follower = document.querySelector('#CursorFollower-{{ section.id }}');
+    const bgVideo = document.querySelector('#WavyHero-{{ section.id }} .wavy-hero-video');
+
+    // Video Speed Control
+    if (bgVideo) {
+      const targetSpeed = parseFloat('{{ section.settings.video_speed | default: "1.0" }}');
+      bgVideo.playbackRate = targetSpeed;
+      bgVideo.addEventListener('play', function() {
+        bgVideo.playbackRate = targetSpeed;
+      });
+      bgVideo.addEventListener('loadedmetadata', function() {
+        bgVideo.playbackRate = targetSpeed;
+      });
+    }
+
+    // Cursor Follower Logic
+    if (!heroMask || !follower) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let isHovered = false;
+    let animationFrameId = null;
+
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+    function render() {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+
+      const velocityX = (targetX - currentX) * 0.08;
+      const rotation = Math.max(-25, Math.min(25, velocityX));
+
+      follower.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) rotate(${rotation}deg)`;
+
+      if (isHovered || Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = null;
+      }
+    }
+
+    function startAnimation() {
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    }
+
+    if (!isTouchDevice) {
+      heroMask.addEventListener('mousemove', function (e) {
+        const rect = heroMask.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+
+        if (!isHovered) {
+          isHovered = true;
+          follower.classList.add('is-active');
+          currentX = targetX;
+          currentY = targetY;
+        }
+
+        startAnimation();
+      });
+
+      heroMask.addEventListener('mouseleave', function () {
+        isHovered = false;
+        follower.classList.remove('is-active');
+      });
+
+      heroMask.addEventListener('mouseenter', function (e) {
+        const rect = heroMask.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+        currentX = targetX;
+        currentY = targetY;
+        isHovered = true;
+        follower.classList.add('is-active');
+        startAnimation();
+      });
+    } else {
+      follower.classList.add('is-active');
+      follower.style.top = '50%';
+      follower.style.left = '20%';
+      follower.style.transform = 'translate(-50%, -50%) rotate(-15deg)';
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Wavy Video Hero Board",
+  "tag": "section",
+  "class": "section-wavy-video-hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Shape Style Settings"
+    },
+    {
+      "type": "select",
+      "id": "shape_style",
+      "label": "Section Shape Style",
+      "options": [
+        { "value": "blob", "label": "Organic Blob Mask (Image 1 Style)" },
+        { "value": "top_bottom_wave", "label": "Top & Bottom Wave Border (Image 2 Style)" },
+        { "value": "none", "label": "Full Width Rectangular" }
+      ],
+      "default": "top_bottom_wave"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        { "value": "left", "label": "Left Aligned (Image 2 Style)" },
+        { "value": "center", "label": "Center Aligned (Image 1 Style)" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Video Background & Speed Settings"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Shopify Hosted Video"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "External Video MP4 URL",
+      "info": "Used if no Shopify video is selected."
+    },
+    {
+      "type": "select",
+      "id": "video_speed",
+      "label": "Video Playback Speed",
+      "options": [
+        { "value": "0.25", "label": "0.25x (Very Slow)" },
+        { "value": "0.5", "label": "0.5x (Slow Motion)" },
+        { "value": "0.75", "label": "0.75x" },
+        { "value": "1.0", "label": "1.0x (Normal Speed)" },
+        { "value": "1.25", "label": "1.25x" },
+        { "value": "1.5", "label": "1.5x (Fast)" },
+        { "value": "2.0", "label": "2.0x (Double Speed)" }
+      ],
+      "default": "1.0"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Seasonal news"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading Text",
+      "default": "Ready to embrace the warm, cozy feeling that only autumn can bring? With plenty of designs and decorations in vibrant colors."
+    },
+    {
+      "type": "header",
+      "content": "Button 1 Settings (Primary Filled)"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button 1 Label",
+      "default": "Shop new"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "header",
+      "content": "Button 2 Settings (Secondary Outline)"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Button 2 Label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "header",
+      "content": "Rating & Testimonial Quote Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating Stars",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Star Rating Score Number (0.0 to 5.0)",
+      "default": "4.9",
+      "info": "Enter e.g. 3.5 for 3 and a half stars, 4.9 for 4.9 stars, or 5 for 5 full stars."
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Score Label Text",
+      "default": "Excellent 4.9"
+    },
+    {
+      "type": "image_picker",
+      "id": "testimonial_avatar",
+      "label": "Testimonial Avatar Image"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_quote",
+      "label": "Testimonial Quote Text",
+      "default": "\"I love to explore their ideas and creativity.\""
+    },
+    {
+      "type": "text",
+      "id": "quote_credit",
+      "label": "Quote Credit / Author Name",
+      "default": "Nicki J., Content Creator"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_badge",
+      "label": "Badge Heading (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Typography Options"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_family",
+      "label": "Heading Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default Font" },
+        { "value": "sans-serif", "label": "Sans-Serif (Modern Clean)" },
+        { "value": "serif", "label": "Serif (Classic)" },
+        { "value": "'Montserrat', sans-serif", "label": "Montserrat" },
+        { "value": "'Poppins', sans-serif", "label": "Poppins" },
+        { "value": "'Playfair Display', serif", "label": "Playfair Display" },
+        { "value": "'Oswald', sans-serif", "label": "Oswald Bold" }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "select",
+      "id": "body_font_family",
+      "label": "Body / Subheading Font Family",
+      "options": [
+        { "value": "inherit", "label": "Theme Default Font" },
+        { "value": "sans-serif", "label": "Sans-Serif" },
+        { "value": "serif", "label": "Serif" },
+        { "value": "'Poppins', sans-serif", "label": "Poppins" },
+        { "value": "'Inter', sans-serif", "label": "Inter" },
+        { "value": "'Roboto', sans-serif", "label": "Roboto" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "min": 24,
+      "max": 84,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size (Desktop)",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Subheading Font Size",
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "badge_font_size",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Badge / Quote Font Size",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Text & Stars Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge / Quote Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "credit_color",
+      "label": "Quote Credit Color",
+      "default": "#E0E0E0"
+    },
+    {
+      "type": "color",
+      "id": "rating_color",
+      "label": "Rating Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "stars_color",
+      "label": "Filled Stars Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "empty_stars_color",
+      "label": "Unfilled / Empty Stars Color",
+      "default": "rgba(255, 255, 255, 0.35)"
+    },
+    {
+      "type": "range",
+      "id": "stars_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Star Icons Size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Button 1 Styling & Colors (Primary Filled)"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button 1 Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button 1 Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Button 1 Hover Background",
+      "default": "#F0F0F0"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Button 1 Hover Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Button 2 Styling & Colors (Secondary Outline)"
+    },
+    {
+      "type": "color",
+      "id": "btn2_bg_color",
+      "label": "Button 2 Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "btn2_text_color",
+      "label": "Button 2 Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn2_border_color",
+      "label": "Button 2 Border Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn2_hover_bg_color",
+      "label": "Button 2 Hover Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn2_hover_text_color",
+      "label": "Button 2 Hover Text Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Buttons Font Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Buttons Border Radius (Roundness)",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Cursor Follower Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_cursor_image",
+      "label": "Custom Cursor Image/Icon",
+      "info": "Upload custom PNG/SVG surfboard icon. If empty, default white line-art surfboard SVG will be used."
+    },
+    {
+      "type": "header",
+      "content": "Layout & Height Settings"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "min": 400,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "label": "Section Minimum Height",
+      "default": 650
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wavy Video Hero Board",
+      "category": "Image & Video"
+    }
+  ]
+}
+{% endschema %}
